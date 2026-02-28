@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自転車青切符制度 現任教育資料</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1565C0;
+    --blue-light: #1E88E5;
+    --blue-pale: #E3F2FD;
+    --red: #C62828;
+    --red-light: #E53935;
+    --yellow: #F9A825;
+    --yellow-light: #FFF9C4;
+    --green: #2E7D32;
+    --green-light: #E8F5E9;
+    --dark: #1A1A2E;
+    --gray: #546E7A;
+    --gray-light: #ECEFF1;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #0D1B2A;
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ヘッダー */
+  .site-header {
+    background: linear-gradient(135deg, #0D1B2A 0%, #1565C0 100%);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--yellow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .site-header h1 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+
+  .site-header .badge {
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ナビゲーション */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 40px;
+    background: #162032;
+    flex-wrap: wrap;
+  }
+
+  .nav-tab {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.3s;
+    font-family: 'Noto Sans JP', sans-serif;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover, .nav-tab.active {
+    background: var(--blue-light);
+    color: #fff;
+    border-color: var(--blue-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(30,136,229,0.4);
+  }
+
+  /* メインコンテンツ */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* セクション */
+  .section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* セクションタイトル */
+  .section-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .section-title .label {
+    display: inline-block;
+    background: var(--blue-light);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .section-title h2 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .section-title .sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+
+  /* カード */
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+
+  .card-blue {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .card-yellow {
+    background: var(--yellow);
+    color: var(--dark);
+  }
+
+  .card-red {
+    background: #fff;
+    border-left: 6px solid var(--red-light);
+  }
+
+  .card-green {
+    background: var(--green-light);
+    border-left: 6px solid var(--green);
+  }
+
+  /* ヒーローカード */
+  .hero-card {
+    background: linear-gradient(135deg, var(--blue) 0%, #0D47A1 100%);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '🚲';
+    font-size: 8rem;
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    opacity: 0.12;
+  }
+
+  .hero-card .date-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-size: 1.1rem;
+    font-weight: 900;
+    padding: 10px 28px;
+    border-radius: 40px;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-card h3 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .hero-card p {
+    font-size: 1rem;
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  /* 理由グリッド */
+  .reason-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .reason-grid { grid-template-columns: 1fr; }
+    .hero-card h3 { font-size: 1.6rem; }
+    .section-title h2 { font-size: 1.5rem; }
+  }
+
+  .reason-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    border-top: 4px solid var(--blue-light);
+  }
+
+  .reason-card .num {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--blue-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .reason-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .reason-card p {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* 違反リスト */
+  .violation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .violation-grid { grid-template-columns: 1fr; }
+  }
+
+  .violation-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-left: 4px solid var(--blue-light);
+    transition: transform 0.2s;
+  }
+
+  .violation-item:hover { transform: translateX(4px); }
+
+  .violation-item .icon {
+    font-size: 1.8rem;
+    min-width: 36px;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .violation-item .text h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .violation-item .text p {
+    font-size: 0.78rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* フロー */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .flow-step::after {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 56px;
+    width: 2px;
+    height: calc(100% - 16px);
+    background: #CBD5E1;
+  }
+
+  .flow-step:last-child::after { display: none; }
+
+  .flow-step .step-num {
+    min-width: 54px;
+    height: 54px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    z-index: 1;
+    box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+  }
+
+  .flow-step .step-body {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 24px;
+    flex: 1;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .flow-step .step-body h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .flow-step .step-body p {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  .flow-step .step-body .tag {
+    display: inline-block;
+    background: var(--blue-pale);
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  /* 比較表 */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+
+  .compare-table th {
+    padding: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .compare-table th:first-child {
+    background: var(--gray);
+    color: #fff;
+  }
+
+  .compare-table th.old {
+    background: #546E7A;
+    color: #fff;
+  }
+
+  .compare-table th.new {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .compare-table td {
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #E0E0E0;
+    background: #fff;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .compare-table td:nth-child(2) {
+    background: #FAFAFA;
+    color: var(--gray);
+  }
+
+  .compare-table td:nth-child(3) {
+    background: var(--blue-pale);
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  /* 特記 */
+  .notice {
+    background: var(--yellow-light);
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+  }
+
+  .notice h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #795548;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .notice p {
+    font-size: 0.85rem;
+    color: #5D4037;
+    line-height: 1.7;
+  }
+
+  /* 罰則テーブル */
+  .penalty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .penalty-grid { grid-template-columns: 1fr; }
+  }
+
+  .penalty-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    border-top: 4px solid var(--red-light);
+  }
+
+  .penalty-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .penalty-card .penalty-amount {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--red-light);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .penalty-card .penalty-label {
+    font-size: 0.78rem;
+    color: var(--gray);
+  }
+
+  /* チェックリスト */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .checklist li {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+
+  .checklist li::before {
+    content: '✓';
+    min-width: 28px;
+    height: 28px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* 進行ボタン */
+  .nav-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 36px;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-prev {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .btn-next {
+    background: var(--blue-light);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(30,136,229,0.4);
+    margin-left: auto;
+  }
+
+  .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  /* progress */
+  .progress-bar {
+    background: rgba(255,255,255,0.1);
+    height: 4px;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--yellow);
+    transition: width 0.4s ease;
+  }
+
+  /* big stat */
+  .stat-highlight {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--red-light), #B71C1C);
+    border-radius: 16px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+
+  .stat-highlight .big-num {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .stat-highlight p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 8px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .nav-tabs { padding: 16px; }
+    .hero-card { padding: 28px 20px; }
+  }
+
+  .spacer { margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>🚴 自転車青切符制度 現任教育資料</h1>
+  <span class="badge">令和8年4月施行</span>
+</header>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill" style="width:20%"></div>
+</div>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection(0)">① 概要・背景</button>
+  <button class="nav-tab" onclick="showSection(1)">② 対象違反</button>
+  <button class="nav-tab" onclick="showSection(2)">③ 手続の流れ</button>
+  <button class="nav-tab" onclick="showSection(3)">④ 従来との比較</button>
+  <button class="nav-tab" onclick="showSection(4)">⑤ 対応ポイント</button>
+</nav>
+
+<main class="main">
+
+  <!-- ① 概要・背景 -->
+  <div class="section active" id="section-0">
+    <div class="section-title">
+      <span class="label">SECTION 01</span>
+      <h2>青切符制度とは何か</h2>
+      <p class="sub">導入の背景と目的を理解する</p>
+    </div>
+
+    <div class="hero-card">
+      <div class="date-badge">📅 2026年（令和8年）4月1日スタート</div>
+      <h3>自転車にも<br>交通反則通告制度が適用</h3>
+      <p>一定期間内に反則金を納めると、刑事裁判・家庭裁判所の審判を受けずに事件が処理される。<br>この時に発行される通告書が「青切符」。</p>
+    </div>
+
+    <div class="stat-highlight">
+      <div class="big-num">約3/4</div>
+      <p>令和6年中の自転車乗用中の死亡・重傷事故のうち<br><strong>自転車側にも法令違反があった割合</strong></p>
+    </div>
+
+    <div class="reason-grid">
+      <div class="reason-card">
+        <div class="num">01</div>
+        <h4>交通ルール遵守を図るため</h4>
+        <p>自転車も車両の仲間。違反が重大事故に直結している現状を改善。</p>
+      </div>
+      <div class="reason-card">
+        <div class="num">02</div>
+        <h4>実効性ある責任追及のため</h4>
+        <p>従来は検挙後に不起訴となることが多く、責任追及が不十分だった。</p>
+      </div>
+      <div class="reason-card">
+        <div class="num">03</div>
+        <h4>簡易迅速な違反処理のため</h4>
+        <p>取調べや裁判出頭が不要となり、双方の負担を大幅に軽減。</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <h4>⚠️ 取締対象年齢</h4>
+      <p>青切符の対象は <strong>16歳以上の自転車運転者</strong>。16歳未満には原則として指導警告を行い、自転車安全指導カード等を交付する場合がある。</p>
+    </div>
+
+    <div class="nav-bottom">
+      <button class="btn btn-next" onclick="showSection(1)">次へ：対象違反 →</button>
+    </div>
+  </div>
+
+  <!-- ② 対象違反 -->
+  <div class="section" id="section-1">
+    <div class="section-title">
+      <span class="label">SECTION 02</span>
+      <h2>青切符の対象となる違反</h2>
+      <p class="sub">悪質・危険な行為が取締り対象となる</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <p style="font-size:0.9rem; color:var(--gray); line-height:1.8;">警察官が交通違反を認知した場合、基本的には<strong>指導警告</strong>を行います。ただし、<strong>交通事故の原因となるような悪質・危険な違反</strong>については取締りを行います。</p>
+    </div>
+
+    <div class="violation-grid" style="margin-bottom:20px;">
+      <div class="violation-item">
+        <div class="icon">📵</div>
+        <div class="text">
+          <h4>ながらスマホ（令和6年11月〜）</h4>
+          <p>走行中の通話・画面注視。6月以下の拘禁刑または10万円以下の罰金。交通危険を生じさせた場合は1年以下・30万円以下。</p>
+        </div>
+      </div>
+      <div class="violation-item">
+        <div class="icon">🍺</div>
+        <div class="text">
+          <h4>酒気帯び運転（令和6年11月〜）</h4>
+          <p>3年以下の拘禁刑または50万円以下の罰金。自転車提供者も同罰則。酒類提供者・同乗者は2年以下・30万円以下。</p>
+        </div>
+      </div>
+      <div class="violation-item">
+        <div class="icon">⛔</div>
+        <div class="text">
+          <h4>信号無視</h4>
+          <p>赤信号・黄信号を無視して交差点に進入する行為。</p>
+        </div>
+      </div>
+      <div class="violation-item">
+        <div class="icon">🚫</div>
+        <div class="text">
+          <h4>一時不停止</h4>
+          <p>止まれ標識のある交差点での一時停止義務違反。</p>
+        </div>
+      </div>
+      <div class="violation-item">
+        <div class="icon">↔️</div>
+        <div class="text">
+          <h4>右側通行</h4>
+          <p>車道の右側（逆走）を走行する行為。</p>
+        </div>
+      </div>
+      <div class="violation-item">
+        <div class="icon">🚶</div>
+        <div class="text">
+          <h4>歩道通行ルール違反</h4>
+          <p>通行可の歩道でも歩行者優先を守らない場合など。</p>
+        </div>
+      </div>
+      <div class="violation-item">
+        <div class="icon">🌙</div>
+        <div class="text">
+          <h4>夜間無灯火</h4>
+          <p>夜間（日没〜日出）に灯火を点けずに走行。</p>
+        </div>
+      </div>
+      <div class="violation-item">
+        <div class="icon">📍</div>
+        <div class="text">
+          <h4>その他の交通違反</h4>
+          <p>一時不停止、遮断踏切への進入、制動装置不良など。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <h4>🔔 講習制度の対象</h4>
+      <p>「ながらスマホ」「酒気帯び運転」は<strong>自転車運転者講習制度</strong>の対象にもなります。危険行為を反復した者は受講命令の対象となります。</p>
+    </div>
+
+    <div class="nav-bottom">
+      <button class="btn btn-prev" onclick="showSection(0)">← 前へ</button>
+      <button class="btn btn-next" onclick="showSection(2)">次へ：手続の流れ →</button>
+    </div>
+  </div>
+
+  <!-- ③ 手続の流れ -->
+  <div class="section" id="section-2">
+    <div class="section-title">
+      <span class="label">SECTION 03</span>
+      <h2>青切符交付後の手続</h2>
+      <p class="sub">違反者はどう動けばよいか</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <span class="tag">STEP 01</span>
+          <h4>🔵 青切符の交付</h4>
+          <p>警察官から<strong>反則行為の事実等が記載された「青切符（交通反則通告書）」</strong>と、反則金納付時に使用する<strong>「納付書」</strong>が交付される。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <span class="tag">STEP 02 ★重要</span>
+          <h4>💰 反則金の仮納付（取締翌日から原則7日以内）</h4>
+          <p>銀行・郵便局の窓口に「納付書」を持参して反則金を仮納付。<br>➡ <strong>刑事手続に移行せず、起訴されない。取調べ・裁判・出頭不要。前科もつかない。</strong></p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <span class="tag">仮納付しなかった場合</span>
+          <h4>🏢 交通反則通告センターへの出頭</h4>
+          <p>青切符記載の指定期日に出頭し、反則金の通告書と納付書の交付を受ける。遠隔地在住者等には郵送対応あり（送付費用が加算）。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <span class="tag">通告後10日以内</span>
+          <h4>✅ 反則金の本納付</h4>
+          <p>通告を受けた翌日から<strong>10日以内</strong>に納付すれば、仮納付と同様に刑事手続に移行しない。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">!</div>
+        <div class="step-body" style="border-left:4px solid var(--red-light);">
+          <span class="tag" style="background:#FFEBEE; color:var(--red-light);">注意</span>
+          <h4>⚠️ 反則金を納付しない場合</h4>
+          <p><strong>刑事手続に移行</strong>することとなる。取調べ・起訴・裁判の対象となり、前科がつく可能性がある。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bottom">
+      <button class="btn btn-prev" onclick="showSection(1)">← 前へ</button>
+      <button class="btn btn-next" onclick="showSection(3)">次へ：従来との比較 →</button>
+    </div>
+  </div>
+
+  <!-- ④ 従来との比較 -->
+  <div class="section" id="section-3">
+    <div class="section-title">
+      <span class="label">SECTION 04</span>
+      <h2>従来の手続との違い</h2>
+      <p class="sub">何がどう変わったのかを整理する</p>
+    </div>
+
+    <div class="spacer">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th class="old">従来の手続（赤切符等）</th>
+            <th class="new">青切符導入後</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>取締後の手続</strong></td>
+            <td>刑事事件として捜査・検察庁へ送致</td>
+            <td>反則金の仮納付のみで完結</td>
+          </tr>
+          <tr>
+            <td><strong>違反者の負担</strong></td>
+            <td>取調べ出頭・書類作成など大きな手続負担</td>
+            <td>銀行・郵便局での納付のみ（出頭不要）</td>
+          </tr>
+          <tr>
+            <td><strong>警察側の負担</strong></td>
+            <td>書類作成等の手続に多大な時間・労力</td>
+            <td>簡易迅速な処理が可能</td>
+          </tr>
+          <tr>
+            <td><strong>起訴・前科</strong></td>
+            <td>起訴→有罪の場合、前科がつく</td>
+            <td>期限内に納付すれば前科なし</td>
+          </tr>
+          <tr>
+            <td><strong>結果の実効性</strong></td>
+            <td>不起訴となることが多く責任追及が不十分</td>
+            <td>確実な反則金処理による実効性確保</td>
+          </tr>
+          <tr>
+            <td><strong>対象年齢</strong></td>
+            <td>年齢に関わらず刑事手続</td>
+            <td>16歳以上が対象（16歳未満は指導警告）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="card card-green">
+        <h4 style="font-weight:700; margin-bottom:10px; color:var(--green);">✅ 青切符のメリット</h4>
+        <ul style="list-style:none; font-size:0.87rem; line-height:2; color:#1B5E20;">
+          <li>・取調べ・裁判出頭が不要</li>
+          <li>・前科がつかない</li>
+          <li>・銀行・郵便局で簡単に納付</li>
+          <li>・自動車の扱いと同様に統一</li>
+        </ul>
+      </div>
+      <div class="card card-red">
+        <h4 style="font-weight:700; margin-bottom:10px; color:var(--red-light);">⚠️ 納付しない場合のリスク</h4>
+        <ul style="list-style:none; font-size:0.87rem; line-height:2; color:#B71C1C;">
+          <li>・刑事手続に移行</li>
+          <li>・取調べ・裁判が必要</li>
+          <li>・有罪の場合は前科</li>
+          <li>・悪質な場合は「赤切符」処理も</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:20px;">
+      <h4>📌 赤切符との違い</h4>
+      <p>飲酒運転・無謀運転など<strong>悪質性・危険性が特に高い違反</strong>は、引き続き「赤切符」による刑事手続（在宅事件）で処理される。青切符はあくまで反則行為レベルの違反が対象。</p>
+    </div>
+
+    <div class="nav-bottom">
+      <button class="btn btn-prev" onclick="showSection(2)">← 前へ</button>
+      <button class="btn btn-next" onclick="showSection(4)">次へ：対応ポイント →</button>
+    </div>
+  </div>
+
+  <!-- ⑤ 対応ポイント -->
+  <div class="section" id="section-4">
+    <div class="section-title">
+      <span class="label">SECTION 05</span>
+      <h2>現場での対応ポイント</h2>
+      <p class="sub">指導・取締にあたっての実務確認</p>
+    </div>
+
+    <div class="penalty-grid" style="margin-bottom:20px;">
+      <div class="penalty-card">
+        <h4>📵 ながらスマホ</h4>
+        <span class="penalty-amount">10万円</span>
+        <span class="penalty-label">以下の罰金（通常時）</span>
+        <p style="font-size:0.78rem; color:var(--gray); margin-top:8px;">危険を生じさせた場合は30万円以下・1年以下拘禁刑</p>
+      </div>
+      <div class="penalty-card">
+        <h4>🍺 酒気帯び運転</h4>
+        <span class="penalty-amount">50万円</span>
+        <span class="penalty-label">以下の罰金</span>
+        <p style="font-size:0.78rem; color:var(--gray); margin-top:8px;">3年以下の拘禁刑も。自転車提供者も同罰則</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px; background:#0D1B2A; color:#fff; border:none;">
+      <h4 style="font-size:1.1rem; font-weight:700; margin-bottom:16px; color:var(--yellow);">現場対応の基本フロー</h4>
+      <ol style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+        <li style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="background:var(--blue-light); color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">1</span>
+          <span style="font-size:0.9rem; line-height:1.6; color:rgba(255,255,255,0.85);">違反の認知 → 悪質性・危険性を判断</span>
+        </li>
+        <li style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="background:var(--blue-light); color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">2</span>
+          <span style="font-size:0.9rem; line-height:1.6; color:rgba(255,255,255,0.85);">軽微な場合 → <strong style="color:#81D4FA;">指導警告</strong>（基本対応）</span>
+        </li>
+        <li style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="background:var(--blue-light); color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">3</span>
+          <span style="font-size:0.9rem; line-height:1.6; color:rgba(255,255,255,0.85);">悪質・危険な反則行為（16歳以上）→ <strong style="color:var(--yellow);">青切符</strong>交付</span>
+        </li>
+        <li style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="background:var(--red-light); color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">!</span>
+          <span style="font-size:0.9rem; line-height:1.6; color:rgba(255,255,255,0.85);">飲酒・無謀運転など特に悪質 → <strong style="color:#EF9A9A;">赤切符</strong>（刑事手続）</span>
+        </li>
+      </ol>
+    </div>
+
+    <ul class="checklist">
+      <li>対象年齢の確認を徹底する（16歳未満は指導警告が原則）</li>
+      <li>青切符交付時は「翌日から7日以内の仮納付」を明確に説明する</li>
+      <li>違反者が納付しない選択をした場合の刑事手続移行リスクを説明する</li>
+      <li>ながらスマホ・酒気帯びは講習制度対象であることを伝える</li>
+      <li>悪質性・危険性の高い違反は赤切符（刑事手続）での処理を選択する</li>
+      <li>令和6年11月1日施行の新罰則（ながらスマホ・酒気帯び）も併せて周知する</li>
+    </ul>
+
+    <div class="notice" style="margin-top:20px;">
+      <h4>📋 参照資料</h4>
+      <p>詳細は警察庁「自転車ルールブック（自転車への交通反則通告制度（青切符）の導入）」（PDF）を参照。警視庁・警察庁の各ポータルサイトでも最新情報を確認できる。</p>
+    </div>
+
+    <div style="background:linear-gradient(135deg, var(--blue) 0%, #0D47A1 100%); border-radius:16px; padding:28px; text-align:center; margin-top:24px;">
+      <div style="font-size:2.5rem; margin-bottom:10px;">✅</div>
+      <h3 style="color:#fff; font-family:'M PLUS Rounded 1c', sans-serif; font-size:1.5rem; font-weight:800; margin-bottom:8px;">講習完了</h3>
+      <p style="color:rgba(255,255,255,0.8); font-size:0.9rem;">自転車青切符制度の概要・対象違反・手続の流れ・現場対応を確認しました。</p>
+    </div>
+
+    <div class="nav-bottom">
+      <button class="btn btn-prev" onclick="showSection(3)">← 前へ</button>
+      <button class="btn btn-next" onclick="showSection(0)">最初に戻る 🔄</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  let current = 0;
+  const total = 5;
+
+  function showSection(index) {
+    document.querySelectorAll('.section').forEach((s, i) => {
+      s.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.nav-tab').forEach((t, i) => {
+      t.classList.toggle('active', i === index);
+    });
+    document.getElementById('progressFill').style.width = ((index + 1) / total * 100) + '%';
+    current = index;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
